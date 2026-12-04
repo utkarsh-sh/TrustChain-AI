@@ -141,3 +141,20 @@ Real enterprise telemetry, authenticated analyst feedback, externally anchored c
 Built for SpectoV National Hackathon 2026.
 
 **Trust every decision. Verify every outcome.**
+
+## Live Cloud Demonstration
+
+TrustChain AI is deployed on Render.
+
+Live Application:
+https://trustchain-ai-2r7x.onrender.com
+
+Health Check:
+https://trustchain-ai-2r7x.onrender.com/api/health
+
+The application uses password-protected demonstration access.
+Credentials are provided privately to authorized evaluators.
+
+The free hosting instance may experience cold starts.
+Cloud SQLite records may reset after service restarts.
+
