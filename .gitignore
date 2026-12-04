@@ -15,3 +15,34 @@ node_modules/
 *.db-wal
 *.db-shm
 *.db-journal
+
+# Local databases
+instance/
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+
+# Backups
+*.bak
+
+# Python environment
+.venv/
+__pycache__/
+*.pyc
+
+# Testing artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+test-results/
+playwright-report/
+
+# Secrets
+.env
+.env.local
+
+# Generated local audit records
+docs/audit_checkpoint.json
+docs/sample_audit_report.json
+
