@@ -38,7 +38,7 @@
           749
         ]
       ],
-      "training_seconds": 0.04760829999577254
+      "training_seconds": 0.0409234999679029
     },
     "Random Forest": {
       "accuracy": 0.75875,
@@ -57,7 +57,7 @@
           713
         ]
       ],
-      "training_seconds": 0.8115844000130892
+      "training_seconds": 0.8124751999275759
     }
   },
   "test_metrics": {
@@ -78,6 +78,6 @@
       ]
     ]
   },
-  "mean_inference_ms": 4.119095003698021,
-  "p95_inference_ms": 8.365860005142164
+  "mean_inference_ms": 3.3689210028387606,
+  "p95_inference_ms": 4.431695071980357
 }
