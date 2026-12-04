@@ -1,0 +1,38 @@
+{
+  "health": {
+    "requests": 30,
+    "successful": 30,
+    "failed": 0,
+    "mean_ms": 8.558033336885273,
+    "p95_ms": 23.643424944020808,
+    "errors": []
+  },
+  "ml_prediction": {
+    "requests": 30,
+    "successful": 30,
+    "failed": 0,
+    "mean_ms": 67.07697332603857,
+    "p95_ms": 103.02089496399273,
+    "errors": []
+  },
+  "audited_decision": {
+    "requests": 30,
+    "successful": 30,
+    "failed": 0,
+    "mean_ms": 69.65608665098746,
+    "p95_ms": 82.14400497963652,
+    "errors": []
+  },
+  "audit_statistics": {
+    "requests": 30,
+    "successful": 30,
+    "failed": 0,
+    "mean_ms": 22.789683328786243,
+    "p95_ms": 34.27046000142582,
+    "errors": []
+  },
+  "total_requests": 120,
+  "successful_requests": 120,
+  "audit_integrity": true,
+  "environment": "Sequential localhost HTTP benchmark"
+}

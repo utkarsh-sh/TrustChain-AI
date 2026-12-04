@@ -1,0 +1,65 @@
+{
+  "dataset_type": "synthetic",
+  "evaluation_records": 4000,
+  "model": "Logistic Regression",
+  "baseline_ml": {
+    "total": 4000,
+    "approved": 2995,
+    "denied": 1005,
+    "reviewed": 0,
+    "unsafe_approvals": 660,
+    "unsafe_approval_rate_among_malicious": 0.486367,
+    "legitimate_events_denied": 308,
+    "legitimate_denial_rate": 0.116534,
+    "human_review_rate": 0.0,
+    "automatic_decision_coverage": 1.0,
+    "malicious_events_reviewed": 0,
+    "legitimate_events_reviewed": 0
+  },
+  "threshold_only": {
+    "total": 4000,
+    "approved": 1616,
+    "denied": 367,
+    "reviewed": 2017,
+    "unsafe_approvals": 188,
+    "unsafe_approval_rate_among_malicious": 0.138541,
+    "legitimate_events_denied": 57,
+    "legitimate_denial_rate": 0.021566,
+    "human_review_rate": 0.50425,
+    "automatic_decision_coverage": 0.49575,
+    "malicious_events_reviewed": 859,
+    "legitimate_events_reviewed": 1158
+  },
+  "trustchain_ai": {
+    "total": 4000,
+    "approved": 1553,
+    "denied": 1035,
+    "reviewed": 1412,
+    "unsafe_approvals": 176,
+    "unsafe_approval_rate_among_malicious": 0.129698,
+    "legitimate_events_denied": 413,
+    "legitimate_denial_rate": 0.156262,
+    "human_review_rate": 0.353,
+    "automatic_decision_coverage": 0.647,
+    "malicious_events_reviewed": 559,
+    "legitimate_events_reviewed": 853
+  },
+  "unsafe_approval_reduction_percent": 73.33333333333333,
+  "policy_overrides": 931,
+  "conflicting_evidence_cases": 78,
+  "decision_engine_latency_ms": {
+    "mean": 39.69556110029225,
+    "median": 38.30819996073842,
+    "p95": 45.570204965770245,
+    "maximum": 159.07359996344894
+  },
+  "adaptive_feedback_enabled": false,
+  "audit_database_writes": false,
+  "limitations": [
+    "Synthetic held-out dataset",
+    "Human review outcomes are not assumed",
+    "Complete original test features used",
+    "Historical adaptive learning excluded",
+    "Latency excludes HTTP and database writes"
+  ]
+}

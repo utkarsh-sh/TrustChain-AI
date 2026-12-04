@@ -288,5 +288,57 @@ def favicon():
     return app.send_static_file("favicon.svg")
 
 
+
+app.config["MAX_CONTENT_LENGTH"] = 65536
+
+
+@app.after_request
+def apply_security_headers(response):
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Referrer-Policy"] = "no-referrer"
+
+    response.headers["Permissions-Policy"] = (
+        "camera=(), microphone=(), geolocation=()"
+    )
+
+    response.headers["Content-Security-Policy"] = (
+        "default-src 'self'; "
+        "script-src 'self'; "
+        "style-src 'self' 'unsafe-inline'; "
+        "img-src 'self' data:; "
+        "connect-src 'self'; "
+        "object-src 'none'; "
+        "frame-ancestors 'none'; "
+        "base-uri 'self'; "
+        "form-action 'self'"
+    )
+
+    if request.path.startswith("/api/"):
+        response.headers["Cache-Control"] = "no-store"
+
+    return response
+
+
+@app.errorhandler(400)
+def bad_request(error):
+    return jsonify({"error": "Invalid request"}), 400
+
+
+@app.errorhandler(413)
+def request_too_large(error):
+    return jsonify({"error": "Request exceeds 64 KB"}), 413
+
+
+@app.errorhandler(404)
+def resource_not_found(error):
+    return jsonify({"error": "Resource not found"}), 404
+
+
+@app.errorhandler(405)
+def method_not_allowed(error):
+    return jsonify({"error": "Method not allowed"}), 405
+
+
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=5000)
