@@ -90,5 +90,38 @@ def api_model_metrics():
     )
 
 
+
+from engine.orchestrator import make_decision
+
+
+@app.post("/api/decision")
+def api_decision():
+    if not request.is_json:
+        return jsonify({"error": "JSON required"}), 415
+
+    try:
+        body = request.get_json()
+
+        if not isinstance(body, dict):
+            raise ValueError("A JSON object is required.")
+
+        if "features" in body:
+            features = body["features"]
+            reports = body.get("source_reports")
+        else:
+            features = body
+            reports = None
+
+        result = make_decision(features, reports)
+
+        return jsonify(result)
+
+    except ValueError as exc:
+        return jsonify({"error": str(exc)}), 400
+
+    except RuntimeError as exc:
+        return jsonify({"error": str(exc)}), 503
+
+
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=5000)
