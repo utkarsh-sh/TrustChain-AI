@@ -1,0 +1,83 @@
+{
+  "dataset_type": "synthetic",
+  "dataset_records": 20000,
+  "training_records": 12000,
+  "validation_records": 4000,
+  "test_records": 4000,
+  "features": [
+    "identity_verified",
+    "mfa_enabled",
+    "device_trusted",
+    "network_risk",
+    "behavior_anomaly",
+    "failed_logins",
+    "location_change",
+    "off_hours",
+    "resource_sensitivity",
+    "account_age_days",
+    "session_anomaly"
+  ],
+  "selected_model": "Logistic Regression",
+  "selection_metric": "validation_brier_score",
+  "calibration_method": "sigmoid",
+  "validation_results": {
+    "Logistic Regression": {
+      "accuracy": 0.771,
+      "precision": 0.7086092715231788,
+      "recall": 0.5519528371407516,
+      "f1_score": 0.6205468102734052,
+      "roc_auc": 0.8203248747891776,
+      "brier_score": 0.15669410820444463,
+      "confusion_matrix": [
+        [
+          2335,
+          308
+        ],
+        [
+          608,
+          749
+        ]
+      ],
+      "training_seconds": 0.04760829999577254
+    },
+    "Random Forest": {
+      "accuracy": 0.75875,
+      "precision": 0.6895551257253385,
+      "recall": 0.5254237288135594,
+      "f1_score": 0.5964031785863655,
+      "roc_auc": 0.8105784638222069,
+      "brier_score": 0.16226066643336634,
+      "confusion_matrix": [
+        [
+          2322,
+          321
+        ],
+        [
+          644,
+          713
+        ]
+      ],
+      "training_seconds": 0.8115844000130892
+    }
+  },
+  "test_metrics": {
+    "accuracy": 0.758,
+    "precision": 0.6935323383084577,
+    "recall": 0.5136330140014739,
+    "f1_score": 0.5901778154106689,
+    "roc_auc": 0.8037133725409175,
+    "brier_score": 0.16423494418397963,
+    "confusion_matrix": [
+      [
+        2335,
+        308
+      ],
+      [
+        660,
+        697
+      ]
+    ]
+  },
+  "mean_inference_ms": 4.119095003698021,
+  "p95_inference_ms": 8.365860005142164
+}

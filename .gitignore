@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+.env
+instance/
+*.db
+node_modules/
+
+*.bak
+*.m1.bak
