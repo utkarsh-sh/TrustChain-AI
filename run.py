@@ -114,6 +114,10 @@ def api_decision():
 
         result = make_decision(features, reports)
 
+        result["evidence_graph"] = build_evidence_graph(result)
+
+        result["audit"] = record_decision(result)
+
         return jsonify(result)
 
     except ValueError as exc:
@@ -121,6 +125,109 @@ def api_decision():
 
     except RuntimeError as exc:
         return jsonify({"error": str(exc)}), 503
+
+
+
+from engine.audit_engine import (
+    record_decision,
+    get_decision,
+    list_decisions,
+    verify_chain,
+    get_statistics
+)
+
+from engine.evidence_graph import build_evidence_graph
+
+from flask import Response
+
+
+@app.get("/api/audit/history")
+def api_audit_history():
+    try:
+        limit = int(request.args.get("limit", 50))
+
+        return jsonify({
+            "records": list_decisions(limit)
+        })
+
+    except ValueError:
+        return jsonify({
+            "error": "Invalid limit"
+        }), 400
+
+
+@app.get("/api/audit/verify")
+def api_audit_verify():
+    return jsonify(verify_chain())
+
+
+@app.post("/api/audit/verify")
+def api_audit_verify_checkpoint():
+    body = request.get_json(silent=True)
+
+    if not isinstance(body, dict):
+        return jsonify({
+            "error": "Checkpoint object required"
+        }), 400
+
+    try:
+        return jsonify(verify_chain(body))
+
+    except ValueError as exc:
+        return jsonify({"error": str(exc)}), 400
+
+
+@app.get("/api/audit/<decision_id>")
+def api_audit_record(decision_id):
+    result = get_decision(decision_id)
+
+    if result is None:
+        return jsonify({
+            "error": "Decision not found"
+        }), 404
+
+    return jsonify(result)
+
+
+@app.get("/api/audit/<decision_id>/graph")
+def api_audit_graph(decision_id):
+    result = get_decision(decision_id)
+
+    if result is None:
+        return jsonify({
+            "error": "Decision not found"
+        }), 404
+
+    graph = result.get("evidence_graph")
+
+    if graph is None:
+        graph = build_evidence_graph(result)
+
+    return jsonify(graph)
+
+
+@app.get("/api/audit/<decision_id>/export")
+def api_audit_export(decision_id):
+    result = get_decision(decision_id)
+
+    if result is None:
+        return jsonify({
+            "error": "Decision not found"
+        }), 404
+
+    return Response(
+        json.dumps(result, indent=2),
+        mimetype="application/json",
+        headers={
+            "Content-Disposition":
+                f'attachment; filename="audit-{decision_id}.json"'
+        }
+    )
+
+
+@app.get("/api/audit/statistics")
+def api_audit_statistics():
+    return jsonify(get_statistics())
 
 
 if __name__ == "__main__":

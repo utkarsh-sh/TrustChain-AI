@@ -11,3 +11,7 @@ node_modules/
 
 *.bak
 *.m1.bak
+
+*.db-wal
+*.db-shm
+*.db-journal
