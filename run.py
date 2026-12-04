@@ -114,6 +114,8 @@ def api_decision():
 
         result = make_decision(features, reports)
 
+        result = apply_adaptive_confidence(result)
+
         result["evidence_graph"] = build_evidence_graph(result)
 
         result["audit"] = record_decision(result)
@@ -228,6 +230,86 @@ def api_audit_export(decision_id):
 @app.get("/api/audit/statistics")
 def api_audit_statistics():
     return jsonify(get_statistics())
+
+
+
+from engine.adaptive_engine import apply_adaptive_confidence
+
+from engine.feedback_engine import (
+    submit_feedback,
+    get_feedback,
+    get_feedback_statistics,
+    get_reliability,
+    feedback_records
+)
+
+
+@app.post("/api/feedback/<decision_id>")
+def api_submit_feedback(decision_id):
+    body = request.get_json(silent=True)
+
+    if not isinstance(body, dict):
+        return jsonify({"error": "JSON object required"}), 400
+
+    try:
+        result = submit_feedback(
+            decision_id,
+            body.get("actual_outcome"),
+            body.get("notes", "")
+        )
+
+        return jsonify(result), 201
+
+    except LookupError as exc:
+        return jsonify({"error": str(exc)}), 404
+
+    except ValueError as exc:
+        status = 409 if "already exists" in str(exc) else 400
+        return jsonify({"error": str(exc)}), status
+
+    except RuntimeError as exc:
+        return jsonify({"error": str(exc)}), 503
+
+
+@app.get("/api/feedback/statistics")
+def api_feedback_statistics():
+    try:
+        return jsonify(get_feedback_statistics())
+
+    except RuntimeError as exc:
+        return jsonify({"error": str(exc)}), 503
+
+
+@app.get("/api/feedback/history")
+def api_feedback_history():
+    try:
+        return jsonify({"records": feedback_records()})
+
+    except RuntimeError as exc:
+        return jsonify({"error": str(exc)}), 503
+
+
+@app.get("/api/feedback/reliability")
+def api_feedback_reliability():
+    try:
+        return jsonify({
+            "overall": get_reliability(),
+            "legitimate": get_reliability("LEGITIMATE"),
+            "malicious": get_reliability("MALICIOUS")
+        })
+
+    except RuntimeError as exc:
+        return jsonify({"error": str(exc)}), 503
+
+
+@app.get("/api/feedback/<decision_id>")
+def api_get_feedback(decision_id):
+    result = get_feedback(decision_id)
+
+    if result is None:
+        return jsonify({"error": "Feedback not found"}), 404
+
+    return jsonify(result)
 
 
 if __name__ == "__main__":
