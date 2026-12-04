@@ -48,10 +48,10 @@
   "policy_overrides": 931,
   "conflicting_evidence_cases": 78,
   "decision_engine_latency_ms": {
-    "mean": 39.69556110029225,
-    "median": 38.30819996073842,
-    "p95": 45.570204965770245,
-    "maximum": 159.07359996344894
+    "mean": 38.90584362595109,
+    "median": 38.57435000827536,
+    "p95": 40.852005005581304,
+    "maximum": 79.14619997609407
   },
   "adaptive_feedback_enabled": false,
   "audit_database_writes": false,
