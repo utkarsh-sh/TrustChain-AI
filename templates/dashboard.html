@@ -1,0 +1,364 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+          content="TrustChain AI self-auditing decision intelligence">
+    <title>TrustChain AI | Intelligence Platform</title>
+    <link rel="icon"
+          href="{{ url_for('static', filename='favicon.svg') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <script defer
+          src="{{ url_for('static', filename='js/dashboard.js') }}">
+    </script>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="brand">
+        <div class="logo">T</div>
+        <div>
+            <strong>TrustChain<span> AI</span></strong>
+            <small>Decision Intelligence</small>
+        </div>
+    </div>
+
+    <div class="nav-label">WORKSPACE</div>
+
+    <nav>
+        <button class="nav active" data-page="overview">
+            <span>01</span> Command Center
+        </button>
+        <button class="nav" data-page="lab">
+            <span>02</span> Decision Lab
+        </button>
+        <button class="nav" data-page="audit">
+            <span>03</span> Audit Explorer
+        </button>
+        <button class="nav" data-page="learning">
+            <span>04</span> Adaptive Learning
+        </button>
+        <button class="nav" data-page="models">
+            <span>05</span> Model Analytics
+        </button>
+        <button class="nav" data-page="integrity">
+            <span>06</span> Integrity Center
+        </button>
+    </nav>
+
+    <div class="sidebar-footer">
+        <div class="system-status">
+            <i class="status-dot"></i>
+            <span id="system-status">Connecting...</span>
+        </div>
+        <small>SNH-AI-05</small>
+        <small>SpectoV National Hackathon</small>
+        <small>Simulation environment</small>
+    </div>
+</aside>
+
+<main>
+    <header class="topbar">
+        <div>
+            <small>TRUSTCHAIN / WORKSPACE</small>
+            <h2 id="page-title">Command Center</h2>
+        </div>
+        <div class="header-actions">
+            <span class="tag">LOCAL SIMULATION</span>
+            <button id="refresh-button" class="secondary">
+                Refresh data
+            </button>
+        </div>
+    </header>
+
+    <div id="notification" role="status" hidden></div>
+
+    <section id="overview" class="page active">
+
+        <div class="hero">
+            <div>
+                <div class="eyebrow">SELF-AUDITING INTELLIGENCE</div>
+                <h1>Trust every decision.<br>
+                    <span>Verify every outcome.</span>
+                </h1>
+                <p>
+                    Explainable AI, evidence intelligence,
+                    policy enforcement and adaptive confidence
+                    in one platform.
+                </p>
+                <button class="primary" data-go="lab">
+                    Launch Decision Lab
+                </button>
+            </div>
+            <div class="hero-symbol" aria-hidden="true">
+                <svg viewBox="0 0 180 180">
+                    <circle cx="90" cy="90" r="84"
+                            fill="none" stroke="#164e63"/>
+                    <circle cx="90" cy="90" r="68"
+                            fill="none" stroke="#155e75"
+                            stroke-dasharray="4 8"/>
+                    <path d="M90 32 L140 52 L133 106
+                             Q125 137 90 153
+                             Q55 137 47 106 L40 52 Z"
+                          fill="#0c3046" stroke="#38bdf8"
+                          stroke-width="3"/>
+                    <path d="M65 91 L83 109 L116 72"
+                          fill="none" stroke="#34d399"
+                          stroke-width="7"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"/>
+                </svg>
+            </div>
+        </div>
+
+        <div id="overview-metrics" class="metric-grid"></div>
+
+        <div class="two-columns">
+            <article class="panel">
+                <h3>Decision distribution</h3>
+                <div id="decision-distribution"></div>
+            </article>
+
+            <article class="panel">
+                <h3>Evidence intelligence</h3>
+                <div id="evidence-statistics"></div>
+            </article>
+        </div>
+
+        <article class="panel">
+            <div class="panel-header">
+                <h3>Recent decision activity</h3>
+                <button class="secondary" data-go="audit">
+                    View audit history
+                </button>
+            </div>
+            <div id="recent-decisions"></div>
+        </article>
+    </section>
+
+    <section id="lab" class="page">
+
+        <div class="section-intro">
+            <h1>AI Decision Lab</h1>
+            <p>
+                Simulate access requests and investigate
+                how TrustChain reaches a decision.
+            </p>
+        </div>
+
+        <article class="panel">
+            <h3>Demonstration scenarios</h3>
+            <div class="preset-grid" id="presets"></div>
+        </article>
+
+        <article class="panel">
+            <h3>Security evidence input</h3>
+
+            <form id="decision-form">
+                <div id="feature-inputs" class="form-grid"></div>
+
+                <div class="checkbox-row">
+                    <label>
+                        <input type="checkbox" id="missing-network">
+                        Simulate missing network telemetry
+                    </label>
+                    <label>
+                        <input type="checkbox" id="source-conflict">
+                        Simulate contradictory device reports
+                    </label>
+                </div>
+
+                <button class="primary" id="analyze-button"
+                        type="submit">
+                    Analyze and audit decision
+                </button>
+            </form>
+        </article>
+
+        <div id="decision-result" hidden></div>
+    </section>
+
+    <section id="audit" class="page">
+        <div class="section-intro">
+            <h1>Audit Explorer</h1>
+            <p>
+                Investigate historical decisions and
+                export machine-readable audit traces.
+            </p>
+        </div>
+
+        <article class="panel">
+            <div class="panel-header">
+                <h3>Decision history</h3>
+                <select id="decision-filter">
+                    <option value="ALL">All decisions</option>
+                    <option value="APPROVE">Approved</option>
+                    <option value="DENY">Denied</option>
+                    <option value="REVIEW">Human review</option>
+                </select>
+            </div>
+            <div id="audit-history"></div>
+        </article>
+
+        <div id="audit-detail" hidden></div>
+    </section>
+
+    <section id="learning" class="page">
+        <div class="section-intro">
+            <h1>Adaptive Learning</h1>
+            <p>
+                Compare predicted classes with simulated analyst
+                outcomes and inspect confidence adaptation.
+            </p>
+        </div>
+
+        <div id="learning-metrics" class="metric-grid"></div>
+
+        <div class="two-columns">
+            <article class="panel">
+                <h3>Class-specific reliability</h3>
+                <div id="reliability-chart"></div>
+            </article>
+            <article class="panel">
+                <h3>Submit outcome feedback</h3>
+                <form id="feedback-form">
+                    <label>Recorded decision</label>
+                    <select id="feedback-decision" required></select>
+
+                    <label>Actual event classification</label>
+                    <select id="actual-outcome">
+                        <option value="LEGITIMATE">Legitimate</option>
+                        <option value="MALICIOUS">Malicious</option>
+                    </select>
+
+                    <label>Analyst notes</label>
+                    <textarea id="feedback-notes"
+                              maxlength="1000"
+                              placeholder="Simulated investigation notes">
+                    </textarea>
+
+                    <button type="submit" class="primary"
+                            id="feedback-button">
+                        Record outcome
+                    </button>
+                </form>
+                <div id="feedback-result"></div>
+            </article>
+        </div>
+
+        <article class="panel">
+            <h3>Outcome feedback history</h3>
+            <div id="feedback-history"></div>
+        </article>
+
+        <article class="panel">
+            <h3>How adaptive confidence works</h3>
+            <p class="muted">
+                Reliability is estimated using a Beta-Bernoulli
+                update with an initial Beta(8,2) prior.
+                Historical errors can reduce future confidence
+                and trigger human review. The original ML model
+                is not retrained.
+            </p>
+            <div class="formula">
+                Reliability = (8 + Correct) / (10 + Total)
+            </div>
+        </article>
+    </section>
+
+    <section id="models" class="page">
+        <div class="section-intro">
+            <h1>Model Analytics</h1>
+            <p>
+                Independent synthetic test results,
+                validation comparison and inference performance.
+            </p>
+        </div>
+
+        <div id="model-metrics" class="metric-grid"></div>
+
+        <div class="two-columns">
+            <article class="panel">
+                <h3>Validation model comparison</h3>
+                <div id="model-comparison"></div>
+            </article>
+
+            <article class="panel">
+                <h3>Independent confusion matrix</h3>
+                <div id="confusion-matrix"></div>
+            </article>
+        </div>
+
+        <article class="panel">
+            <h3>Dataset and evaluation methodology</h3>
+            <div id="dataset-details"></div>
+            <p class="muted">
+                Synthetic data results do not establish
+                real-world cybersecurity effectiveness.
+                Confidence scores are heuristic and should
+                not be interpreted as guaranteed correctness.
+            </p>
+        </article>
+    </section>
+
+    <section id="integrity" class="page">
+        <div class="section-intro">
+            <h1>Integrity Center</h1>
+            <p>
+                Verify the tamper-evident SHA-256 decision ledger.
+            </p>
+        </div>
+
+        <article class="panel">
+            <div class="panel-header">
+                <h3>Audit chain verification</h3>
+                <button id="verify-button" class="primary">
+                    Verify chain
+                </button>
+            </div>
+            <div id="integrity-result"></div>
+            <button id="checkpoint-download" class="secondary">
+                Download current checkpoint
+            </button>
+        </article>
+
+        <article class="panel">
+            <h3>Verify independently saved checkpoint</h3>
+            <p class="muted">
+                Select a previously saved checkpoint JSON file.
+            </p>
+            <input type="file" id="checkpoint-file"
+                   accept=".json,application/json">
+
+            <button class="primary" id="verify-checkpoint">
+                Verify saved checkpoint
+            </button>
+
+            <div id="checkpoint-result"></div>
+        </article>
+
+        <article class="panel">
+            <h3>Security architecture</h3>
+            <div id="chain-preview"></div>
+            <p class="muted">
+                Internal hash verification detects inconsistent
+                records. An independently trusted checkpoint
+                helps detect history rewriting or truncation.
+                This is not a decentralized blockchain.
+            </p>
+        </article>
+    </section>
+
+    <footer>
+        TrustChain AI &middot; SNH-AI-05 &middot;
+        Explainable. Verifiable. Accountable.
+    </footer>
+
+</main>
+
+</body>
+</html>

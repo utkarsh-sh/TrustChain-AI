@@ -1,41 +1,11 @@
+from flask import render_template
 from flask import Flask, jsonify
 
 app = Flask(__name__)
 
 @app.get("/")
 def home():
-    return """
-    <html>
-    <head>
-        <title>TrustChain AI</title>
-        <style>
-            body {
-                background: #0b1120;
-                color: #e2e8f0;
-                font-family: Arial, sans-serif;
-                padding: 60px;
-            }
-            h1 {
-                color: #38bdf8;
-                font-size: 48px;
-            }
-            .status {
-                color: #34d399;
-            }
-            p {
-                line-height: 1.7;
-            }
-        </style>
-    </head>
-    <body>
-        <h1>TrustChain AI</h1>
-        <h2>Self-Auditing Decision Intelligence</h2>
-        <p>Explainable. Verifiable. Accountable.</p>
-        <p class="status">System Online</p>
-        <p>SNH-AI-05 | SpectoV National Hackathon 2026</p>
-    </body>
-    </html>
-    """
+    return render_template("dashboard.html")
 
 @app.get("/api/health")
 def health():
@@ -310,6 +280,12 @@ def api_get_feedback(decision_id):
         return jsonify({"error": "Feedback not found"}), 404
 
     return jsonify(result)
+
+
+
+@app.get("/favicon.ico")
+def favicon():
+    return app.send_static_file("favicon.svg")
 
 
 if __name__ == "__main__":
